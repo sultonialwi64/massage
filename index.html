@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miss Massage Double Bay | Luxury Urban Sanctuary</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        /* --- 2. CSS VARIABLES (THE LUXURY PALETTE) --- */
+        :root {
+            --primary: #1A3C34;       /* Deep Forest Green (Basis kemewahan & ketenangan) */
+            --primary-dark: #0F2923;  /* Versi lebih gelap untuk footer/hover */
+            --gold: #D4AF37;          /* Champagne Gold (Aksen mahal) */
+            --cream: #F9F6F0;         /* Latar belakang hangat (bukan putih mati) */
+            --white: #FFFFFF;
+            --text-body: #5A6A65;     /* Warna teks abu-hijau yang lembut */
+            
+            --serif: 'Cormorant Garamond', serif;
+            --sans: 'Manrope', sans-serif;
+
+            --section-spacing: 120px; /* Jarak antar section yang lega */
+        }
+
+        /* --- 3. GLOBAL RESET & BASE STYLES --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        
+        body {
+            background-color: var(--cream);
+            font-family: var(--sans);
+            color: var(--text-body);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 { font-family: var(--serif); color: var(--primary); font-weight: 400; line-height: 1.2; }
+        h1 { font-size: clamp(3rem, 5vw, 5rem); } /* Responsif font size */
+        h2 { font-size: clamp(2.5rem, 4vw, 3.5rem); }
+
+        a { text-decoration: none; transition: all 0.3s ease; }
+        ul { list-style: none; }
+        .container { width: 90%; max-width: 1200px; margin: auto; }
+        .section-padding { padding: var(--section-spacing) 0; }
+        .text-center { text-align: center; }
+
+        /* Utilitas Teks Emas */
+        .sub-heading { 
+            color: var(--gold); 
+            font-family: var(--sans); 
+            text-transform: uppercase; 
+            letter-spacing: 3px; 
+            font-size: 0.8rem; 
+            font-weight: 600; 
+            display: block; 
+            margin-bottom: 20px; 
+        }
+
+        /* --- 4. BUTTONS (ELEGAN & INTERAKTIF) --- */
+        .btn {
+            display: inline-block;
+            padding: 15px 35px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: var(--primary);
+        }
+        .btn-gold:hover {
+            background: var(--primary);
+            color: var(--gold);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(26, 60, 52, 0.15);
+        }
+
+        .btn-outline {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--gold);
+        }
+
+        /* --- 5. NAVBAR (STICKY & GLASS EFFECT) --- */
+        nav {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            padding: 20px 0; transition: 0.4s;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        /* State saat discroll */
+        nav.scrolled {
+            background: rgba(26, 60, 52, 0.95); /* Deep Green Transparan */
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-wrapper { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: var(--serif); font-size: 1.8rem; color: var(--white); letter-spacing: 1px; }
+        .logo span { color: var(--gold); font-style: italic; }
+
+        .nav-links { display: flex; gap: 40px; }
+        .nav-links a { color: rgba(255,255,255,0.8); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 500; }
+        .nav-links a:hover { color: var(--gold); }
+
+        .btn-nav { border: 1px solid var(--gold); color: var(--gold); padding: 10px 25px; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; }
+        .btn-nav:hover { background: var(--gold); color: var(--primary); }
+
+        /* --- 6. HERO SECTION (IMPACTFUL ENTRANCE) --- */
+        header.hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: var(--primary);
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            /* Foto Spa yang gelap, moody, dan mewah */
+            background: url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=2000&auto=format&fit=crop') center/cover;
+            opacity: 0.5; /* Gelapkan agar teks terbaca */
+            transform: scale(1.1); /* Untuk efek zoom lambat */
+        }
+        
+        .hero-content { position: relative; z-index: 2; color: var(--white); max-width: 800px; padding: 0 20px; }
+        .hero h1 { margin-bottom: 30px; color: var(--white); }
+        .hero p { font-size: 1.2rem; opacity: 0.9; margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto; font-weight: 300; }
+
+        /* --- 7. INTRO / PHILOSOPHY --- */
+        .intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+        .intro-img-frame { position: relative; height: 600px; overflow: hidden; border-radius: 4px; }
+        .intro-img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .intro-img-frame:hover .intro-img { transform: scale(1.05); }
+        .intro-text p { margin-bottom: 25px; font-size: 1.05rem; }
+
+        /* --- 8. SERVICES MENU (CLEAN GRID) --- */
+        .services-section { background: var(--white); }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; margin-top: 60px; }
+
+        .svc-card {
+            background: var(--cream);
+            padding: 50px 40px;
+            transition: 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            border: 1px solid transparent;
+            position: relative;
+        }
+        /* Hover effect: Sedikit terangkat dan border emas */
+        .svc-card:hover { transform: translateY(-10px); border-color: var(--gold); box-shadow: 0 20px 40px rgba(26, 60, 52, 0.05); }
+
+        .svc-icon { font-size: 2.5rem; color: var(--gold); margin-bottom: 25px; display: inline-block; }
+        .svc-title { font-size: 1.6rem; margin-bottom: 15px; }
+        .svc-desc { margin-bottom: 30px; font-size: 0.95rem; }
+        .svc-price { font-family: var(--serif); font-size: 1.3rem; color: var(--primary); font-style: italic; display: block; margin-bottom: 25px; }
+
+        .svc-link { color: var(--primary); font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid var(--gold); padding-bottom: 5px; }
+        .svc-card:hover .svc-link { color: var(--gold); }
+
+        /* --- 9. THE EXPERIENCE (ATMOSPHERE) --- */
+        .experience-section { 
+            background: url('https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?q=80&w=2070&auto=format&fit=crop') center/cover fixed; 
+            position: relative; color: var(--white); text-align: center;
+        }
+        .overlay-dark { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(26, 60, 52, 0.8); }
+        .exp-content { position: relative; z-index: 2; max-width: 700px; margin: auto; }
+        .exp-content h2 { color: var(--white); margin-bottom: 30px; }
+        .exp-content p { font-size: 1.2rem; opacity: 0.9; margin-bottom: 40px; }
+
+        /* --- 10. FOOTER --- */
+        footer { background: var(--primary-dark); color: rgba(255,255,255,0.5); padding: 100px 0 30px; }
+        .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 60px; margin-bottom: 80px; }
+        .footer-logo { font-family: var(--serif); font-size: 2rem; color: var(--white); margin-bottom: 25px; display: block; }
+        .footer-col h4 { color: var(--white); font-family: var(--sans); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 25px; }
+        .footer-col ul { list-style: none; } .footer-col li { margin-bottom: 15px; }
+        .footer-col a, .footer-contact a { color: inherit; text-decoration: none; transition: 0.3s; } 
+        .footer-col a:hover, .footer-contact a:hover { color: var(--gold); }
+        .footer-contact p { margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        .footer-contact i { color: var(--gold); font-size: 1.2rem; }
+        .copyright { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 30px; font-size: 0.8rem; text-align: center; }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 900px) {
+            .nav-links { display: none; } /* Mobile menu disederhanakan */
+            .intro-grid, .footer-grid { grid-template-columns: 1fr; gap: 50px; }
+            .intro-img-frame { height: 400px; order: -1; } /* Gambar di atas teks di mobile */
+            .section-padding { padding: 80px 0; }
+        }
+
+        /* UTILS UNTUK ANIMASI GSAP */
+        .fade-up { opacity: 0; transform: translateY(40px); }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="container nav-wrapper">
+            <a href="#" class="logo">MISS MASSAGE <span>Double Bay</span></a>
+            <ul class="nav-links">
+                <li><a href="#about">The Sanctuary</a></li>
+                <li><a href="#services">Treatments</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#contact">Visit Us</a></li>
+            </ul>
+            <a href="#contact" class="btn-nav">Book Now</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-bg" id="heroBg"></div>
+        <div class="hero-content">
+            <span class="sub-heading fade-up-hero">Escape The Ordinary</span>
+            <h1 class="fade-up-hero">Your Private Sanctuary <br> in the Heart of Double Bay.</h1>
+            <p class="fade-up-hero">Where ancient healing modalities meet modern luxury. Restore balance to body and mind in our exclusive urban retreat.</p>
+            <div class="fade-up-hero" style="margin-top: 40px;">
+                <a href="#services" class="btn btn-gold">Explore Treatments</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="about" class="section-padding">
+        <div class="container intro-grid">
+            <div class="intro-text fade-up-scroll">
+                <span class="sub-heading">Our Philosophy</span>
+                <h2 style="margin-bottom: 30px;">More Than a Massage.<br>A Ritual of Renewal.</h2>
+                <p>Forget the rushed appointments and clinical environments. At Miss Massage Double Bay, we have curated a space designed to slow down time.</p>
+                <p>Our therapists are artisans of relaxation, blending targeted remedial techniques with sensory experiences—from warm aromatherapy oils to hot volcanic stones—to ensure profound restoration.</p>
+                <a href="#contact" class="btn btn-outline" style="margin-top: 20px;">Begin Your Journey</a>
+            </div>
+            <div class="intro-img-frame fade-up-scroll">
+                <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?q=80&w=2070&auto=format&fit=crop" alt="Spa Detail Ritual" class="intro-img">
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="section-padding services-section">
+        <div class="container">
+            <div class="text-center fade-up-scroll">
+                <span class="sub-heading">Curated Therapies</span>
+                <h2>Signature Treatments</h2>
+            </div>
+
+            <div class="services-grid">
+                <div class="svc-card fade-up-scroll">
+                    <i class="ph ph-hand-heart svc-icon"></i>
+                    <h3 class="svc-title">Remedial & Recovery</h3>
+                    <p class="svc-desc">Targeted therapy designed to release deep-seated tension, treat injuries, and improve mobility. Tailored to your body's needs.</p>
+                    <span class="svc-price">60 Mins • $135</span>
+                    <a href="#" class="svc-link">Book This Treatment</a>
+                </div>
+
+                <div class="svc-card fade-up-scroll">
+                    <i class="ph ph-sparkle svc-icon"></i>
+                    <h3 class="svc-title">Aromatherapy Glow</h3>
+                    <p class="svc-desc">A gentle, rhythmic massage using warm, bespoke essential oil blends to calm the nervous system and hydrate the skin.</p>
+                    <span class="svc-price">60 Mins • $125</span>
+                    <a href="#" class="svc-link">Book This Treatment</a>
+                </div>
+
+                <div class="svc-card fade-up-scroll">
+                    <i class="ph ph-fire svc-icon"></i> <h3 class="svc-title">Hot Stone Ritual</h3>
+                    <p class="svc-desc">Smooth, heated volcanic stones are used as extensions of the therapist’s hands to melt away stress and boost circulation.</p>
+                    <span class="svc-price">90 Mins • $180</span>
+                    <a href="#" class="svc-link">Book This Treatment</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" class="section-padding experience-section">
+        <div class="overlay-dark"></div>
+        <div class="container exp-content fade-up-scroll">
+            <span class="sub-heading">The Atmosphere</span>
+            <h2>A Sensory Escape</h2>
+            <p>Every detail, from the ambient lighting and calming scents to the plush linens, is curated to transport you far from the bustle of the city outside.</p>
+            <a href="#contact" class="btn btn-gold">Visit Our Sanctuary</a>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="footer-logo">MISS MASSAGE <span>Double Bay</span></a>
+                    <div class="footer-contact">
+                        <p><i class="ph ph-map-pin"></i> 3 Bay Street, Double Bay, NSW 2028</p>
+                        <p><a href="tel:+61293630000"><i class="ph ph-phone"></i> (02) 9363 0000</a></p>
+                        <p><a href="mailto:relax@missmassage.au"><i class="ph ph-envelope"></i> relax@missmassage.au</a></p>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Opening Hours</h4>
+                    <ul>
+                        <li>Mon - Fri: 10am - 8pm</li>
+                        <li>Saturday: 9am - 6pm</li>
+                        <li>Sunday: 10am - 5pm</li>
+                    </ul>
+                </div>
+                 <div class="footer-col">
+                    <h4>Menu</h4>
+                    <ul>
+                        <li><a href="#about">The Sanctuary</a></li>
+                        <li><a href="#services">Treatments</a></li>
+                        <li><a href="#">Gift Vouchers</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                © 2026 Miss Massage Double Bay. All Rights Reserved. A Reimagined Concept.
+            </div>
+        </div>
+    </footer>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // 1. Navbar Change on Scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+        });
+
+        // 2. Hero Entrance Animation (Slow Zoom & Stagger Text)
+        const tlHero = gsap.timeline();
+        tlHero.to('#heroBg', { scale: 1, duration: 10, ease: 'power1.inOut' }, 0) // Background zoom lambat
+              .to('.fade-up-hero', { 
+                  opacity: 1, 
+                  y: 0, 
+                  duration: 1, 
+                  stagger: 0.2, // Muncul berurutan
+                  ease: 'power3.out' 
+              }, 0.5);
+
+        // 3. Scroll Trigger Animation (Untuk elemen di bawahnya)
+        // Menggunakan Intersection Observer agar lebih ringan
+        const observerOptions = { threshold: 0.15 }; // Muncul saat 15% elemen terlihat
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "translateY(0)";
+                    observer.unobserve(entry.target); // Stop observing setelah muncul
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-up-scroll').forEach(el => {
+            el.style.opacity = "0";
+            el.style.transform = "translateY(40px)";
+            el.style.transition = "all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94)"; // Easing yang halus
+            observer.observe(el);
+        });
+    </script>
+
+</body>
+</html>
